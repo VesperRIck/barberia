@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberShop Elite - Agendar Cita</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- NAVEGACIÓN -->
+    <nav>
+        <div class="logo">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=100&h=100&fit=crop" alt="Logo">
+            <span>BARBERSHOP ELITE</span>
+        </div>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Sobre Nosotros</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="citas.html" class="active">Agendar Cita</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO CITAS -->
+    <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1600&h=600&fit=crop');">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Agenda tu Cita</h1>
+            <p>Reserva con tu barbero favorito en minutos</p>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE CITAS -->
+    <section class="booking-section">
+        <div class="container-booking">
+            <div class="booking-wrapper">
+                <!-- COLUMNA IZQUIERDA: FORMULARIO -->
+                <div class="booking-form-container">
+                    <h2>Completa tu Reserva</h2>
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="nombre">
+                                <span class="label-icon">👤</span>
+                                Nombre Completo
+                            </label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefono">
+                                <span class="label-icon">📞</span>
+                                Teléfono
+                            </label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="Ej: (555) 123-4567" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">
+                                <span class="label-icon">✉️</span>
+                                Email
+                            </label>
+                            <input type="email" id="email" name="email" placeholder="Ej: juan@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="servicio">
+                                <span class="label-icon">✂️</span>
+                                Servicio
+                            </label>
+                            <select id="servicio" name="servicio" required>
+                                <option value="">Selecciona un servicio</option>
+                                <option value="corte">Corte Clásico - $15</option>
+                                <option value="corte-barba">Corte + Barba - $25</option>
+                                <option value="afeitado">Afeitado Clásico - $20</option>
+                                <option value="barba">Diseño de Barba - $18</option>
+                                <option value="nino">Corte Niño - $12</option>
+                                <option value="tratamiento">Tratamiento Capilar - $30</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="barbero">
+                                <span class="label-icon">💈</span>
+                                Selecciona tu Barbero
+                            </label>
+                            <select id="barbero" name="barbero" required>
+                                <option value="">Elige un barbero</option>
+                                <option value="carlos" data-img="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" data-specialty="Especialista en cortes clásicos">Carlos "El Maestro" Rodríguez</option>
+                                <option value="miguel" data-img="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop" data-specialty="Experto en fade y estilos modernos">Miguel "Tijeras de Oro" Sánchez</option>
+                                <option value="juan" data-img="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop" data-specialty="Maestro en diseños creativos">Juan "El Artista" López</option>
+                                <option value="pedro" data-img="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop" data-specialty="Especialista en afeitado y barba">Pedro "Precision" Martínez</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fecha">
+                                    <span class="label-icon">📅</span>
+                                    Fecha
+                                </label>
+                                <input type="date" id="fecha" name="fecha" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="hora">
+                                    <span class="label-icon">🕐</span>
+                                    Hora
+                                </label>
+                                <select id="hora" name="hora" required>
+                                    <option value="">Selecciona hora</option>
+                                    <option value="09:00">09:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="13:00">01:00 PM</option>
+                                    <option value="14:00">02:00 PM</option>
+                                    <option value="15:00">03:00 PM</option>
+                                    <option value="16:00">04:00 PM</option>
+                                    <option value="17:00">05:00 PM</option>
+                                    <option value="18:00">06:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="comentarios">
+                                <span class="label-icon">💬</span>
+                                Comentarios Adicionales (Opcional)
+                            </label>
+                            <textarea id="comentarios" name="comentarios" rows="3" placeholder="¿Alguna preferencia o solicitud especial?"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            <span>Confirmar Cita</span>
+                            <span class="btn-icon">✓</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- COLUMNA DERECHA: PREVIEW DEL BARBERO -->
+                <div class="barber-preview">
+                    <div id="barberInfo" class="barber-info-card">
+                        <div class="placeholder-content">
+                            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&h=400&fit=crop" alt="Barbería">
+                            <h3>Selecciona un Barbero</h3>
+                            <p>Elige a tu barbero de confianza y conoce su especialidad</p>
+                        </div>
+                    </div>
+
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <span class="info-icon">⏱️</span>
+                            <h4>Duración Promedio</h4>
+                            <p>30-45 minutos</p>
+                        </div>
+                        <div class="info-card">
+                            <span class="info-icon">💳</span>
+                            <h4>Métodos de Pago</h4>
+                            <p>Efectivo y Tarjetas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONFIRMACIÓN -->
+            <div id="confirmacion" class="confirmacion-modal" style="display: none;">
+                <div class="confirmacion-content">
+                    <div class="success-icon">✓</div>
+                    <h2>¡Cita Confirmada!</h2>
+                    <p class="success-message">Tu reserva ha sido registrada exitosamente</p>
+                    <div id="detallesCita" class="detalles-cita"></div>
+                    <div class="confirmation-buttons">
+                        <button onclick="nuevaCita()" class="btn-secondary">Agendar Otra Cita</button>
+                        <a href="index.html" class="btn-primary">Volver al Inicio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BarberShop Elite</h3>
+                <p>Tu estilo, nuestra pasión</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📍 Av. Principal #123, Ciudad</p>
+                <p>📞 (555) 123-4567</p>
+                <p>✉️ info@barbershopelite.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Horarios</h3>
+                <p>Lunes - Viernes: 9:00 AM - 8:00 PM</p>
+                <p>Sábados: 9:00 AM - 6:00 PM</p>
+                <p>Domingos: Cerrado</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 BarberShop Elite. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
